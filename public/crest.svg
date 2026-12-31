@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="url(#brass)">
+  <defs>
+    <linearGradient id="brass" x2=".12" y2="1">
+      <stop stop-color="#ffe1a2"/>
+      <stop offset=".21" stop-color="#fff4c8"/>
+      <stop offset=".39" stop-color="#e4a054"/>
+      <stop offset=".53" stop-color="#b0612d"/>
+      <stop offset=".63" stop-color="#ffe292"/>
+      <stop offset=".78" stop-color="#e59e47"/>
+      <stop offset="1" stop-color="#894322"/>
+    </linearGradient>
+    <clipPath id="blades">
+      <path d="M32 0 41 38 32 32 23 38zM32 37l5 6-5 21-5-21z"/>
+      <path d="m20 31 2-10-18 32 19-9 3 11-12-6 8 8 10 6-10-12 3-12-13 7zM44 31l-2-10 18 32-19-9-3 11 12-6-8 8-10 6 10-12-3-12 13 7z"/>
+    </clipPath>
+  </defs>
+  <path d="M27 6a25 25 0 0 0-16 38l2-4A21.7 21.7 0 0 1 25 10zm10 0a25 25 0 0 1 16 38l-2-4A21.7 21.7 0 0 0 39 10z"/>
+  <g clip-path="url(#blades)">
+    <path d="M0 0h64v64H0z"/>
+    <path fill="#fff1b7" opacity=".59" d="M32 0v28L23 38ZM32 37v27l-5-21ZM22 21 9 48l16-9-3 6L4 53Zm20 0 13 27-16-9 4-3ZM14 49l12 6 6 8z"/>
+    <path fill="#612b17" opacity=".45" d="M32 0v28l9 10zM32 37v27l5-21zM42 21l13 27-16-9 3 6 18 8ZM22 21 9 48l16-9-4-3ZM50 49l-12 6-6 8z"/>
+    <path fill="#fff5d1" d="M32 1l.36 27-.36 4-.36-4zM32 39l.32 4L32 63l-.32-20z"/>
+  </g>
+</svg>
