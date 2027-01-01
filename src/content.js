@@ -114,7 +114,7 @@ export const questions = [
   },
   {
     question: 'How do I start playing?',
-    answer: 'Select Play now and sign in with a compatible wallet. The test version uses BSC Testnet. Choose First landing to build a city from scratch or Ringfall to take command of Frosthold.',
+    answer: 'Select Play now and sign in with a compatible wallet. Choose First landing to build a city from scratch or Ringfall to take command of Frosthold.',
   },
   {
     question: 'Can I play on my phone?',
