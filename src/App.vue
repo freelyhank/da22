@@ -99,7 +99,10 @@ onUnmounted(() => {
   <footer>
     <div class="bar">
       <Brand />
-      <small>© {{ new Date().getFullYear() }} {{ text.name }}</small>
+      <div class="footer-info">
+        <p class="contract"><strong>{{ text.contractLabel }}</strong> <code>{{ text.contractAddress }}</code></p>
+        <small>© {{ new Date().getFullYear() }} {{ text.name }}</small>
+      </div>
       <a class="twitter" :href="links.twitter || undefined" :aria-label="text.social + ' ' + links.handle"
         target="_blank" rel="noopener noreferrer">
         <Icon name="x" /> {{ links.handle }}

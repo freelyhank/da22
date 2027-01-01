@@ -67,6 +67,8 @@ async function openSite(touch) {
   assert.equal(await page.locator('header .brand').getAttribute('aria-label'), 'Nightfalls Protocol')
   assert.equal(await page.locator('#game-title').getAttribute('aria-label'), 'Nightfalls Protocol')
   assert.equal(await page.locator('#game-title img[alt]:not(.insignia)').getAttribute('alt'), 'Nightfalls')
+  assert.deepEqual(await page.locator('.hero-body .network').allTextContents(), ['First game on X Layer'])
+  assert.deepEqual(await page.locator('footer .contract').allTextContents(), ['CA: 0x82859c467e74400f80b95a248dedbb0a5572231b'])
   assert.deepEqual([...panoramas], [touch ? 'portrait' : 'landscape'])
   assert.deepEqual(mediaRequests, [], 'Media must load on demand')
   assert.deepEqual(outbound, [], 'Landing page must not require external services')
@@ -88,6 +90,8 @@ async function checkLayout(page, width, height) {
     if (box('.hero').bottom > innerHeight + 1) problems.push('Frame below the fold')
     if (box('.calls').bottom >= box('.hero-base').top) problems.push('Button overlap')
     if (box('.hero-base').bottom > innerHeight + 1) problems.push('Controls below the fold')
+    const contract = document.querySelector('footer .contract')
+    if (!contract.clientHeight || contract.scrollWidth > contract.clientWidth + 1) problems.push('Clipped contract address')
     const pins = [...document.querySelectorAll('.pin')]
     for (const [index, pin] of pins.entries()) {
       const label = pin.querySelector('span')
@@ -98,7 +102,7 @@ async function checkLayout(page, width, height) {
         if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) problems.push('Overlapping cities')
       }
     }
-    for (const selector of ['header .twitter', '.calls a', '.watch', '.sound button', '.thumb']) {
+    for (const selector of ['header .twitter', '.hero-body .network', '.calls a', '.watch', '.sound button', '.thumb']) {
       const el = document.querySelector(selector)
       const rect = box(selector)
       const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)

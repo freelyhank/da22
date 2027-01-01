@@ -21,6 +21,7 @@ export const text = {
   menu: 'Open menu',
   closeMenu: 'Close menu',
   sections: { home: 'Home', gameplay: 'Gameplay', world: 'The world', faq: 'FAQ' },
+  network: 'First game on X Layer',
   tagline: 'Build your city, forge alliances, and fight for survival in a world that never sleeps.',
   play: 'Play now',
   trailer: 'Watch trailer',
@@ -42,6 +43,8 @@ export const text = {
   faq: 'Field guide',
   final: 'Take command',
   social: 'Follow on X (Twitter)',
+  contractLabel: 'CA:',
+  contractAddress: '0x82859c467e74400f80b95a248dedbb0a5572231b',
   top: 'Back to top',
 }
 

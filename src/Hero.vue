@@ -72,7 +72,10 @@ onUnmounted(() => document.removeEventListener('visibilitychange', syncAudio))
           srcset="./assets/nightfalls-small.webp 1175w, ./assets/nightfalls.webp 2349w" src="./assets/nightfalls.webp">
         <span>Protocol</span>
       </h1>
-      <p>{{ text.tagline }}</p>
+      <p>
+        <strong class="network">{{ text.network }}</strong>
+        {{ text.tagline }}
+      </p>
       <div class="calls">
         <a class="action primary" :href="game || undefined" target="_blank" rel="noopener noreferrer">
           {{ text.play }} <Icon name="advance" />
