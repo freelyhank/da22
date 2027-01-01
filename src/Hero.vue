@@ -72,10 +72,13 @@ onUnmounted(() => document.removeEventListener('visibilitychange', syncAudio))
           srcset="./assets/nightfalls-small.webp 1175w, ./assets/nightfalls.webp 2349w" src="./assets/nightfalls.webp">
         <span>Protocol</span>
       </h1>
-      <p>
-        <strong class="network">{{ text.network }}</strong>
-        {{ text.tagline }}
-      </p>
+      <div class="network">
+        <span class="network-intro">{{ text.networkIntro }}</span> <strong class="x-layer">
+          <img src="./assets/x-layer.svg" alt="" width="39" height="30">{{ text.network }}
+        </strong>
+        <img class="okx" src="./assets/okx.svg" :alt="text.okx" width="100" height="30">
+      </div>
+      <p>{{ text.tagline }}</p>
       <div class="calls">
         <a class="action primary" :href="game || undefined" target="_blank" rel="noopener noreferrer">
           {{ text.play }} <Icon name="advance" />

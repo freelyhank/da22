@@ -60,7 +60,7 @@ async function openSite(touch) {
   await page.goto(home)
   await page.waitForSelector('.calls a[href]')
   await page.evaluate(() => document.fonts.ready)
-  await page.locator('header .brand img, #game-title img').evaluateAll(images => Promise.all(images.map(i => i.decode())))
+  await page.locator('header .brand img, #game-title img, .network img').evaluateAll(images => Promise.all(images.map(i => i.decode())))
   assert.equal(await page.locator('.terrain img[src]').count(), 0, 'Keep the map off the initial request path')
   assert.equal(await page.locator('html').getAttribute('lang'), 'en')
   assert.match(await page.title(), /^Nightfalls Protocol \|/)
@@ -68,6 +68,7 @@ async function openSite(touch) {
   assert.equal(await page.locator('#game-title').getAttribute('aria-label'), 'Nightfalls Protocol')
   assert.equal(await page.locator('#game-title img[alt]:not(.insignia)').getAttribute('alt'), 'Nightfalls')
   assert.deepEqual(await page.locator('.hero-body .network').allTextContents(), ['First game on X Layer'])
+  assert.equal(await page.locator('.network').getByRole('img', { name: 'OKX', exact: true }).count(), 1)
   assert.deepEqual(await page.locator('footer .contract').allTextContents(), ['CA: 0x82859c467e74400f80b95a248dedbb0a5572231b'])
   assert.deepEqual([...panoramas], [touch ? 'portrait' : 'landscape'])
   assert.deepEqual(mediaRequests, [], 'Media must load on demand')
@@ -90,6 +91,13 @@ async function checkLayout(page, width, height) {
     if (box('.hero').bottom > innerHeight + 1) problems.push('Frame below the fold')
     if (box('.calls').bottom >= box('.hero-base').top) problems.push('Button overlap')
     if (box('.hero-base').bottom > innerHeight + 1) problems.push('Controls below the fold')
+    const xLayer = box('.x-layer img')
+    const okx = box('.network img[alt="OKX"]')
+    if (xLayer.right >= okx.left || Math.abs(xLayer.y - okx.y) > 3) problems.push('Misaligned network logos')
+    for (const logo of [xLayer, okx]) {
+      if (logo.height < 18 || logo.left < 0 || logo.right > innerWidth ||
+          logo.top < box('#game-title').bottom || logo.bottom > box('.calls').top) problems.push('Clipped or undersized network logo')
+    }
     const contract = document.querySelector('footer .contract')
     if (!contract.clientHeight || contract.scrollWidth > contract.clientWidth + 1) problems.push('Clipped contract address')
     const pins = [...document.querySelectorAll('.pin')]
@@ -102,7 +110,8 @@ async function checkLayout(page, width, height) {
         if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) problems.push('Overlapping cities')
       }
     }
-    for (const selector of ['header .twitter', '.hero-body .network', '.calls a', '.watch', '.sound button', '.thumb']) {
+    for (const selector of ['header .twitter', '.hero-body .network', '.x-layer img', '.network img[alt="OKX"]',
+      '.calls a', '.watch', '.sound button', '.thumb']) {
       const el = document.querySelector(selector)
       const rect = box(selector)
       const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)
