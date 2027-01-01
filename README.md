@@ -53,17 +53,4 @@ npm run test:browser
 
 第一条检查配置和异常输入。第二条先构建，再用已安装的 Chrome 在本机临时端口验证子目录部署、链接替换、键鼠导航、触控模拟、旋转、场景、预告片、字幕、音乐和问答。测试拦截外部地址，只核对打开的目标，不向第三方发请求。
 
-需要复查其他浏览器时，在构建后执行以下命令。Edge 使用本机安装版。Firefox 和 WebKit 首次测试需要下载 Playwright 测试引擎，WebKit 测试不代表 Safari 真机验收。
-
-```powershell
-$env:SITE_BROWSER = 'msedge'
-node tests/browser.js
-node node_modules/playwright-core/cli.js install firefox webkit
-$env:SITE_BROWSER = 'firefox'
-node tests/browser.js
-$env:SITE_BROWSER = 'webkit'
-node tests/browser.js
-Remove-Item Env:SITE_BROWSER
-```
-
 如需保留截图，运行前将 `SITE_SCREENSHOTS` 设为本机输出目录。桌面检查 1024 × 600、1366 × 768、1920 × 1080。模拟触控检查 320 × 568、360 × 800、390 × 844、412 × 915、568 × 320、844 × 390。

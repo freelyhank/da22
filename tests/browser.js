@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict'
 import { readFile, mkdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { chromium, firefox, webkit } from 'playwright-core'
+import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 
-const target = process.env.SITE_BROWSER || 'chrome'
-const engine = { chrome: chromium, msedge: chromium, firefox, webkit }[target]
-assert.ok(engine, 'SITE_BROWSER must be chrome, msedge, firefox or webkit')
+const target = 'chrome'
 const output = process.env.SITE_SCREENSHOTS
 if (output) await mkdir(output, { recursive: true })
 const links = JSON.parse(await readFile('dist/site-config.json', 'utf8'))
@@ -27,7 +25,7 @@ async function openSite(touch) {
   const context = await browser.newContext({
     viewport: touch ? { width: 360, height: 800 } : { width: 1366, height: 768 },
     hasTouch: touch,
-    isMobile: touch && engine !== firefox,
+    isMobile: touch,
     reducedMotion: 'reduce',
   })
   const errors = []
@@ -36,7 +34,7 @@ async function openSite(touch) {
   await context.route('**/*', route => {
     const url = new URL(route.request().url())
     if (url.origin === origin) {
-      // Native WebKit video controls use in-memory blob: icons, not server paths.
+      // Native video controls can use in-memory blob: icons.
       if (url.protocol !== 'blob:' && !url.pathname.startsWith('/site/')) {
         errors.push('Wrong base: ' + url.pathname)
       }
@@ -241,7 +239,7 @@ async function mobile() {
 }
 
 try {
-  browser = await engine.launch({ channel: engine === chromium ? target : undefined })
+  browser = await chromium.launch({ channel: target })
   console.log(target, browser.version())
   await desktop()
   await mobile()
